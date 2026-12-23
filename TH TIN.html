@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Trí tuệ nhân tạo</title>
+</head>
+<body>
+
+<div align="right">
+    Nhóm của Hải và Bảo
+</div>
+<table border="1" width="100%" align="center">
+    <tr height="60">
+        <td colspan="3" align="center">
+            <font color="red" size="6">
+                Trí tuệ nhân tạo
+            </font>
+        </td>
+    </tr>
+    <tr>
+        <td width="20%">
+            <table border="1" width="100%">
+                <tr height="120">
+                    <td align="center"
+                    onclick="hienAnh(1)">
+                        Hình 1
+                    </td>
+                </tr>
+
+                <tr height="120">
+                    <td align="center"
+                    onclick="hienAnh(2)">
+                        Hình 2
+                    </td>
+                </tr>
+
+                <tr height="120">
+                    <td align="center"
+                    onclick="hienAnh(3)">
+                        Hình 3
+                    </td>
+                </tr>
+            </table>
+        </td>
+        <td width="60%" height="360"
+        id="khung" align="center">
+            Chọn hình ảnh hoặc video để hiển thị
+        </td>
+        <td width="20%">
+            <table border="1" width="100%">
+
+                <tr height="120">
+                    <td align="center"
+                    onclick="hienAnh(4)">
+                        Hình 4
+                    </td>
+                </tr>
+
+                <tr height="120">
+                    <td align="center"
+                    onclick="hienVideo('NgepFbxFUyg')">
+                        Video 1
+                    </td>
+                </tr>
+
+                <tr height="120">
+                    <td align="center"
+                    onclick="hienVideo('jy_eX08YaMg')">
+                        Video 2
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="3">
+            <b>Trí tuệ nhân tạo (AI)</b>:là lĩnh vực khoa học
+            máy tính nghiên cứu và phát triển các hệ thống,
+            phần mềm giúp máy móc nhận thức, học tập, suy luận,
+            giải quyết vấn đề và ra quyết định dựa trên dữ liệu.
+            <p>Khái niệm này xuất hiện lần đầu năm 1956 tại Hội nghị Dartmouth.</p>
+            <b>Các loại AI phổ biến</b>
+            <p>AI hẹp (ANI): Chuyên thực hiện một nhiệm vụ cụ thể.</p>
+            <p>AI tạo sinh: Tạo nội dung mới như văn bản, hình ảnh,
+            âm thanh và video.</p>
+            <p>Tác nhân AI: Tự động thực hiện các công việc để đạt mục tiêu.</p>
+            <p>AI tổng quát (AGI): Hướng tới khả năng xử lý
+            nhiều nhiệm vụ trí tuệ như con người.</p>
+            <b>Ứng dụng thực tế</b>
+            <p>Đời sống: Trợ lý ảo, chatbot, dịch thuật.</p>
+            <p>Kinh tế: Tự động hóa sản xuất, phân tích dữ liệu,
+            hỗ trợ y tế.</p>
+            <b>Rủi ro và thách thức</b>
+            <p>Thiên vị dữ liệu, sai lệch thông tin và phụ thuộc
+            công nghệ.</p>
+            <p>Quyền riêng tư, bản quyền và an toàn thông tin.</p>
+        </td>
+    </tr>
+</table>
+<script>
+function hienAnh(so) {
+    let khung = document.getElementById("khung");
+    let tenAnh = "";
+    let noiDung = "";
+    if (so == 1) {
+        tenAnh = "h1.jpg";
+        noiDung = "Hình 1: Trí tuệ nhân tạo giúp máy móc có thể học tập và xử lý thông tin.";
+    }
+    else if (so == 2) {
+        tenAnh = "h2.jpg";
+        noiDung = "Hình 2: AI được ứng dụng trong robot và các thiết bị thông minh.";
+    }
+    else if (so == 3) {
+        tenAnh = "h3.jpg";
+        noiDung = "Hình 3: AI hỗ trợ con người trong học tập và công việc.";
+    }
+    else if (so == 4) {
+        tenAnh = "h4.jpg";
+        noiDung = "Hình 4: AI đang được ứng dụng rộng rãi trong cuộc sống.";
+    }
+    khung.innerHTML = "";
+    let img = document.createElement("img");
+    img.src = tenAnh;
+    img.width = 400;
+    img.height = 260;
+    img.onerror = function() {
+        khung.innerHTML = "Không tìm thấy hình ảnh!";
+    };
+    khung.appendChild(img);
+    let chu = document.createElement("p");
+    chu.innerHTML = noiDung;
+    khung.appendChild(chu);
+}
+function hienVideo(maVideo) {
+    let khung = document.getElementById("khung");
+    khung.innerHTML = "";
+    let video = document.createElement("iframe");
+    video.src = "https://www.youtube.com/embed/" + maVideo;
+    video.width = 450;
+    video.height = 300;
+    video.allowFullscreen = true;
+    khung.appendChild(video);
+}
+</script>
+</body>
+</html>
